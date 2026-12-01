@@ -141,8 +141,14 @@
         <div class="text-center mb-4">
             <div class="brand-icon">🌱</div>
             <h2 class="brand-title mb-1">KrishiHat</h2>
-            <h4 class="fw-bold mt-3">Welcome Back!</h4>
-            <p class="subtitle mb-0">আপনার অ্যাকাউন্টে লগইন করুন</p>
+            <h4 class="fw-bold mt-3">
+                {{ request('as') === 'admin' ? 'অ্যাডমিন লগইন' : 'Welcome Back!' }}
+            </h4>
+            <p class="subtitle mb-0">
+                {{ request('as') === 'admin'
+                    ? 'অ্যাডমিন অ্যাকাউন্টের ইমেইল এবং পাসওয়ার্ড ব্যবহার করুন'
+                    : 'আপনার অ্যাকাউন্টে লগইন করুন' }}
+            </p>
         </div>
 
         @if ($errors->any())

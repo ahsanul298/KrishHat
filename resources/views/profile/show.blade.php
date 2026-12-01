@@ -17,7 +17,11 @@
                 <h1 class="dashboard-title mb-1">আপনার প্রোফাইল (Profile)</h1>
                 <p class="text-secondary mb-0">আপনার ব্যক্তিগত তথ্য, অ্যাকাউন্ট রোল ও নিরাপত্তা ব্যবস্থাপনা</p>
             </div>
-            <div>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+                <a href="{{ route('addresses.index') }}" class="btn btn-outline-success d-inline-flex align-items-center gap-1 shadow-xs">
+                    <span>📍</span>
+                    <span>ডেলিভারি ঠিকানা</span>
+                </a>
                 <form action="{{ route('logout') }}" method="POST" class="d-inline">
                     @csrf
                     <button type="submit" class="btn btn-outline-danger d-inline-flex align-items-center gap-2 shadow-xs">
@@ -248,110 +252,6 @@
             </section>
         @endif
 
-        {{-- Fast Demo Account Switcher --}}
-        <section class="dashboard-card p-4 p-md-5 mb-4 shadow-sm bg-white rounded-3 border">
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                <div>
-                    <h2 class="h5 fw-bold mb-1 d-flex align-items-center gap-2">
-                        <span>🔄</span> দ্রুত অ্যাকাউন্ট পরিবর্তন (Switch Account)
-                    </h2>
-                    <p class="text-secondary small mb-0">বিশ্ববিদ্যালয় ডেমো উপস্থাপনার জন্য এক ক্লিকে যেকোনো টেস্ট অ্যাকাউন্টে সুইচ করুন</p>
-                </div>
-                <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-3 py-1">
-                    Demo Mode Active
-                </span>
-            </div>
-
-            <div class="row g-3">
-                {{-- 1. Farmer Mokbul --}}
-                <div class="col-md-4">
-                    <div class="p-3 rounded-3 border h-100 {{ $user->email === 'farmer.mokbul@demo.krishihat.test' ? 'border-success bg-success-subtle bg-opacity-25' : 'bg-light' }}">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="fs-4">👨‍🌾</span>
-                            <div>
-                                <strong class="d-block text-dark">মোঃ মোকবুল হোসেন</strong>
-                                <span class="badge bg-success text-white small">খামারি (Farmer)</span>
-                            </div>
-                        </div>
-                        <p class="small text-muted mb-2 font-monospace" style="font-size: 0.8rem;">farmer.mokbul@demo.krishihat.test</p>
-                        <p class="small text-secondary mb-3">বগুড়ার আলু ও ধান উৎপাদক খামারি। ফসল আপলোড ও অর্ডার প্রসেসিং করতে পারেন।</p>
-                        @if($user->email === 'farmer.mokbul@demo.krishihat.test')
-                            <button class="btn btn-sm btn-outline-success w-100 disabled" disabled>
-                                ✓ বর্তমান অ্যাকাউন্ট (Active)
-                            </button>
-                        @else
-                            <form action="{{ route('switch-account') }}" method="POST">
-                                @csrf
-                                <input type="hidden" name="target_role" value="farmer">
-                                <button type="submit" class="btn btn-sm btn-success w-100 fw-semibold">
-                                    খামারি অ্যাকাউন্টে সুইচ করুন ➔
-                                </button>
-                            </form>
-                        @endif
-                    </div>
-                </div>
-
-                {{-- 2. Buyer Karim --}}
-                <div class="col-md-4">
-                    <div class="p-3 rounded-3 border h-100 {{ $user->email === 'buyer.karim@demo.krishihat.test' ? 'border-primary bg-primary-subtle bg-opacity-25' : 'bg-light' }}">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="fs-4">🛒</span>
-                            <div>
-                                <strong class="d-block text-dark">করিম ট্রেডার্স</strong>
-                                <span class="badge bg-primary text-white small">ক্রেতা (Buyer)</span>
-                            </div>
-                        </div>
-                        <p class="small text-muted mb-2 font-monospace" style="font-size: 0.8rem;">buyer.karim@demo.krishihat.test</p>
-                        <p class="small text-secondary mb-3">কারওয়ান বাজারের পাইকারি আড়তদার। কার্ট, চেকআউট, দরদাম ও ট্র্যাকিং দেখতে পারেন।</p>
-                        @if($user->email === 'buyer.karim@demo.krishihat.test')
-                            <button class="btn btn-sm btn-outline-primary w-100 disabled" disabled>
-                                ✓ বর্তমান অ্যাকাউন্ট (Active)
-                            </button>
-                        @else
-                            <form action="{{ route('switch-account') }}" method="POST">
-                                @csrf
-                                <input type="hidden" name="target_role" value="buyer">
-                                <button type="submit" class="btn btn-sm btn-primary w-100 fw-semibold">
-                                    ক্রেতা অ্যাকাউন্টে সুইচ করুন ➔
-                                </button>
-                            </form>
-                        @endif
-                    </div>
-                </div>
-
-                {{-- 3. Super Admin --}}
-                <div class="col-md-4">
-                    <div class="p-3 rounded-3 border h-100 {{ $user->email === 'admin@demo.krishihat.test' ? 'border-danger bg-danger-subtle bg-opacity-25' : 'bg-light' }}">
-                        <div class="d-flex align-items-center gap-2 mb-2">
-                            <span class="fs-4">🛡️</span>
-                            <div>
-                                <strong class="d-block text-dark">সুপার অ্যাডমিন</strong>
-                                <span class="badge bg-danger text-white small">অ্যাডমিন (Admin)</span>
-                            </div>
-                        </div>
-                        <p class="small text-muted mb-2 font-monospace" style="font-size: 0.8rem;">admin@demo.krishihat.test</p>
-                        <p class="small text-secondary mb-3">প্ল্যাটফর্ম প্রশাসক। ব্যবহারকারী, ক্যাটাগরি, প্রোডাক্ট, অর্ডার ও অফার নিয়ন্ত্রণ করতে পারেন।</p>
-                        @if($user->email === 'admin@demo.krishihat.test')
-                            <button class="btn btn-sm btn-outline-danger w-100 disabled" disabled>
-                                ✓ বর্তমান অ্যাকাউন্ট (Active)
-                            </button>
-                        @elseif($user->role === 'admin')
-                            <form action="{{ route('switch-account') }}" method="POST">
-                                @csrf
-                                <input type="hidden" name="target_role" value="admin">
-                                <button type="submit" class="btn btn-sm btn-danger w-100 fw-semibold">
-                                    অ্যাডমিন অ্যাকাউন্টে সুইচ করুন ➔
-                                </button>
-                            </form>
-                        @else
-                            <a href="{{ route('login') }}" class="btn btn-sm btn-outline-danger w-100 fw-semibold" title="অ্যাডমিন অ্যাক্সেসের জন্য পাসওয়ার্ড দিয়ে লগইন করুন">
-                                🔒 অ্যাডমিন অ্যাকাউন্টে লগইন
-                            </a>
-                        @endif
-                    </div>
-                </div>
-            </div>
-        </section>
 
         {{-- Contact or Delivery Snapshot Details --}}
         @if($user->role === 'farmer')

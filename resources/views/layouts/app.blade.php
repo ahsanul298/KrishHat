@@ -217,54 +217,6 @@
                                 <span>Profile</span>
                             </a>
                         </li>
-                        <li class="nav-item dropdown">
-                            <a class="nav-link km-nav-link dropdown-toggle text-success fw-semibold d-inline-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false" title="Demo Switch">
-                                <span>🔄</span> Switch ({{ ucfirst(auth()->user()->role) }})
-                            </a>
-                            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-4">
-                                <li class="dropdown-header small text-muted">🔄 দ্রুত একাউন্ট পরিবর্তন:</li>
-                                <li>
-                                    <form action="{{ route('switch-account') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="target_role" value="farmer">
-                                        <button type="submit" class="dropdown-item d-flex align-items-center justify-content-between py-2">
-                                            <span>👨‍🌾 মোকবুল (খামারি)</span>
-                                            @if(auth()->user()->role === 'farmer') <span class="badge bg-success small">Active</span> @endif
-                                        </button>
-                                    </form>
-                                </li>
-                                <li>
-                                    <form action="{{ route('switch-account') }}" method="POST">
-                                        @csrf
-                                        <input type="hidden" name="target_role" value="buyer">
-                                        <button type="submit" class="dropdown-item d-flex align-items-center justify-content-between py-2">
-                                            <span>🛒 করিম (ক্রেতা)</span>
-                                            @if(auth()->user()->role === 'buyer') <span class="badge bg-primary small">Active</span> @endif
-                                        </button>
-                                    </form>
-                                </li>
-                                @if(auth()->user()->role === 'admin')
-                                    <li>
-                                        <form action="{{ route('switch-account') }}" method="POST">
-                                            @csrf
-                                            <input type="hidden" name="target_role" value="admin">
-                                            <button type="submit" class="dropdown-item d-flex align-items-center justify-content-between py-2">
-                                                <span>🛡️ সুপার অ্যাডমিন</span>
-                                                <span class="badge bg-danger small">Active</span>
-                                            </button>
-                                        </form>
-                                    </li>
-                                @else
-                                    <li><hr class="dropdown-divider"></li>
-                                    <li>
-                                        <a href="{{ route('login') }}?as=admin" class="dropdown-item text-danger d-flex align-items-center justify-content-between py-2">
-                                            <span>🛡️ সুপার অ্যাডমিন লগইন</span>
-                                            <span class="badge bg-danger-subtle text-danger small">Admin</span>
-                                        </a>
-                                    </li>
-                                @endif
-                            </ul>
-                        </li>
                     @endauth
                 </ul>
 

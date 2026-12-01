@@ -189,17 +189,16 @@ class MinimumOrderAndNotificationPanelTest extends TestCase
     {
         $buyer = User::factory()->create(['role' => 'buyer']);
 
-        // Non-admin gets 403 with helpful credentials guidance
+        // Non-admin cannot open the admin dashboard
         $this->actingAs($buyer)->get(route('admin.dashboard'))
             ->assertForbidden()
-            ->assertSee('অ্যাডমিন প্যানেলে প্রবেশাধিকার সংরক্ষিত')
-            ->assertSee('admin@demo.krishihat.test');
+            ->assertSee('অ্যাডমিন প্যানেলে প্রবেশাধিকার সংরক্ষিত');
 
-        // Login page with ?as=admin pre-fills credentials
+        // Admin login is a password-based login, not a one-click demo login
         $this->get(route('login', ['as' => 'admin']))
             ->assertOk()
-            ->assertSee('admin@demo.krishihat.test')
-            ->assertSee('১-ক্লিকে ডেমো লগইন বাটন');
+            ->assertSee('অ্যাডমিন লগইন')
+            ->assertDontSee('১-ক্লিকে সরাসরি লগইন');
     }
 
     public function test_admin_can_view_transactions_page_without_403(): void

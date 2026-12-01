@@ -17,58 +17,46 @@ class MasterUpgradeWorkflowTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_account_switch_allows_switching_roles_and_redirects_appropriately(): void
+    public function test_users_log_in_through_password_for_their_assigned_roles(): void
     {
         $farmer = User::factory()->create([
             'email' => 'farmer.mokbul@demo.krishihat.test',
             'role' => 'farmer',
             'name' => 'Mokbul Farmer',
+            'password' => 'password123',
         ]);
 
         $buyer = User::factory()->create([
             'email' => 'buyer.karim@demo.krishihat.test',
             'role' => 'buyer',
             'name' => 'Karim Buyer',
+            'password' => 'password123',
         ]);
 
         $admin = User::factory()->create([
             'email' => 'admin@demo.krishihat.test',
             'role' => 'admin',
             'name' => 'Super Admin',
+            'password' => 'password123',
         ]);
 
-        // 1. Non-admin (buyer) CANNOT switch to admin (Privilege Escalation Prevention)
-        $this->actingAs($buyer)
-            ->post(route('switch-account'), ['target_role' => 'admin'])
-            ->assertForbidden();
+        $this->post(route('login.store'), [
+            'email' => $buyer->email,
+            'password' => 'password123',
+        ])->assertRedirect(route('home'));
 
-        // 2. Buyer can switch to demo farmer
-        $resFarmer = $this->actingAs($buyer)->post(route('switch-account'), ['target_role' => 'farmer']);
-        $resFarmer->assertRedirect(route('farmer.dashboard'));
-        $this->assertAuthenticatedAs($farmer);
+        $this->post(route('login.store'), [
+            'email' => $farmer->email,
+            'password' => 'password123',
+        ])->assertRedirect(route('farmer.dashboard'));
 
-        // 3. Farmer CANNOT switch to admin
-        $this->actingAs($farmer)
-            ->post(route('switch-account'), ['target_role' => 'admin'])
-            ->assertForbidden();
-
-        // 4. Farmer can switch to demo buyer
-        $resBuyer = $this->actingAs($farmer)->post(route('switch-account'), ['target_role' => 'buyer']);
-        $resBuyer->assertRedirect(route('profile.show'));
-        $this->assertAuthenticatedAs($buyer);
-
-        // 5. Authenticated admin can switch to admin dashboard
-        $resAdmin = $this->actingAs($admin)->post(route('switch-account'), ['target_role' => 'admin']);
-        $resAdmin->assertRedirect(route('admin.dashboard'));
-        $this->assertAuthenticatedAs($admin);
-
-        // 6. Arbitrary target_email or unknown role parameters are rejected
-        $this->actingAs($buyer)
-            ->post(route('switch-account'), ['target_role' => 'superhacker'])
-            ->assertSessionHasErrors('target_role');
+        $this->post(route('login.store'), [
+            'email' => $admin->email,
+            'password' => 'password123',
+        ])->assertRedirect(route('admin.dashboard'));
     }
 
-    public function test_profile_page_displays_switcher_and_logout_options(): void
+    public function test_profile_page_displays_normal_profile_and_logout_options(): void
     {
         $buyer = User::factory()->create([
             'email' => 'buyer.karim@demo.krishihat.test',
@@ -80,10 +68,8 @@ class MasterUpgradeWorkflowTest extends TestCase
 
         $response->assertOk()
             ->assertSee('আপনার প্রোফাইল (Profile)')
-            ->assertSee('দ্রুত অ্যাকাউন্ট পরিবর্তন (Switch Account)')
-            ->assertSee('farmer.mokbul@demo.krishihat.test')
-            ->assertSee('admin@demo.krishihat.test')
-            ->assertSee('🔒 অ্যাডমিন অ্যাকাউন্টে লগইন')
+            ->assertDontSee('দ্রুত অ্যাকাউন্ট পরিবর্তন')
+            ->assertDontSee('Switch Account')
             ->assertSee('লগ আউট (Log Out)');
     }
 

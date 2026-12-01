@@ -50,12 +50,6 @@
             {{ $exception->getMessage() ?: 'অ্যাডমিন প্যানেলে প্রবেশ করার অনুমতি আপনার বর্তমান অ্যাকাউন্টে নেই। আপনি বর্তমানে সাধারণ খামারি বা ক্রেতা হিসেবে লগইন আছেন।' }}
         </p>
 
-        <div class="p-3 bg-light rounded-3 text-start mb-4 border">
-            <div class="fw-bold text-success small mb-1">🔑 ডেমো অ্যাডমিন লগইন তথ্য:</div>
-            <div class="small text-dark mb-1">ইমেইল: <strong class="user-select-all font-monospace">admin@demo.krishihat.test</strong></div>
-            <div class="small text-dark">পাসওয়ার্ড: <strong class="user-select-all font-monospace">Password123!</strong></div>
-        </div>
-
         <div class="d-flex flex-column flex-sm-row gap-2 justify-content-center">
             <a href="{{ route('login') }}?as=admin" class="btn btn-brand">
                 🛡️ অ্যাডমিন হিসেবে লগইন করুন
